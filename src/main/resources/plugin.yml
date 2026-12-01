@@ -1,0 +1,6 @@
+name: Level-Border-Bastighg
+version: '${version}'
+
+main: de.maxikingtz.levelBorderBastighg.LevelBorderBastighg
+api-version: '26.3'
+load: POSTWORLD
