@@ -1,6 +1,29 @@
-name: Level-Border-Bastighg
-version: '${version}'
-
-main: de.maxikingtz.levelBorderBastighg.LevelBorderBastighg
-api-version: '26.3'
-load: POSTWORLD
+name: LevelBorder
+version: 1.0
+main: com.max.levelborder.LevelBorderPlugin
+author: MaxiKingTV7
+commands:
+  setlevel:
+    description: Setze das gemeinsame Level manuell
+    usage: /setlevel <level>
+  border:
+    description: Zeige die aktuelle Border-Größe und das Level
+    usage: /border
+  startenderdragon:
+    description: Starte den Enderdragon-Timer (10 Min)
+    usage: /startenderdragon
+  startwither:
+    description: Starte den Wither-Timer (15 Min)
+    usage: /startwither
+  gamemode:
+    description: Wechsel das Gamemode (overall/creative/survival/spectator)
+    usage: /gamemode <modus> [spieler]
+  heal:
+    description: Heile den Spieler komplett
+    usage: /heal
+  day:
+    description: Stelle die Zeit auf Tag ein
+    usage: /day
+  night:
+    description: Stelle die Zeit auf Nacht ein
+    usage: /night

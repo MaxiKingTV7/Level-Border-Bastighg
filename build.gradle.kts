@@ -1,6 +1,10 @@
+// Basic Gradle configuration for LevelBorder-Bastighg
+// This file is kept minimal since Maven (pom.xml) manages the build.
+// Uncomment or adjust if you want to use Gradle directly.
+
 plugins {
-    id("java-library")
-    id("xyz.jpenilla.run-paper") version "3.1.0"
+    // Java plugin if needed
+    // id("java-library")
 }
 
 repositories {
@@ -8,27 +12,8 @@ repositories {
     maven("https://repo.papermc.io/repository/maven-public/")
 }
 
-dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
-}
-
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(25)
-}
-
-tasks {
-    runServer {
-        // Configure the Minecraft version for our task.
-        // This is the only required configuration besides applying the plugin.
-        // Your plugin's jar (or shadowJar if present) will be used automatically.
-        minecraftVersion("26.3")
-        jvmArgs("-Xms2G", "-Xmx2G")
-    }
-
-    processResources {
-        val props = mapOf("version" to version)
-        filesMatching("plugin.yml") {
-            expand(props)
-        }
-    }
-}
+// Dependencies are defined in pom.xml
+// Uncomment if you need Gradle-specific dependencies
+// dependencies {
+//     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+// }
