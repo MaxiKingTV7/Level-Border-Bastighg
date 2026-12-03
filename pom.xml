@@ -11,7 +11,7 @@
     <packaging>jar</packaging>
 
     <name>LevelBorder-Bastighg</name>
-    <description>Minecraft Plugin für gemeinsames Level & Border System</description>
+    <description>Minecraft Plugin f&uuml;r gemeinsames Level &amp; Border System</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>

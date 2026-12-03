@@ -6,7 +6,6 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.ExperienceOrbPickupEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -25,6 +24,9 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
     private int currentLevel = 0;
     // Border management
     private boolean borderInitialized = false;
+
+    // Plugin-Referenz
+    LevelBorderPlugin plugin;
 
     // Timer-Instanz für Enderdragon
     private EnderdragonTimer enderdragonTimer;
@@ -54,6 +56,9 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
         enderdragonTimer = new EnderdragonTimer(this, 600); // 600 Sekunden = 10 Min
         witherTimer = new WitherTimer(this, 900); // 900 Sekunden = 15 Min
 
+        // Plugin-Referenz setzen
+        this.plugin = this;
+
         // Config laden
         saveDefaultConfig();
 
@@ -66,10 +71,20 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         // Timers stoppen beim Deaktivieren
-        if (enderdragonTimer != null) enderdragonTimer.cancelTimer();
-        if (witherTimer != null) witherTimer.cancelTimer();
+        if (enderdragonTimer != null) enderdragonTimer.cancel();
+        if (witherTimer != null) witherTimer.cancel();
 
         getLogger().info(prefix + "§cLevelBorder-Plugin deaktiviert.");
+    }
+
+    // Enderdragon Timer starten
+    public void startEnderdragonTimer() {
+        enderdragonTimer.start();
+    }
+
+    // Wither Timer starten
+    public void startWitherTimer() {
+        witherTimer.start();
     }
 
     // --- Getter & Setter ---
@@ -113,7 +128,7 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
     }
 
     private void updateBorderSize() {
-        Bukkit.getWorlds().get(0).setSpawnRadius(currentLevel + 1);
+        Bukkit.getWorlds().get(0).getWorldBorder().setSize(currentLevel + 1);
     }
 
     // --- Helper: Message senden (färbt automatisch) ---
@@ -165,14 +180,6 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
         // decreaseLevel(1);
     }
 
-    @EventHandler
-    public void onXpOrbPickup(ExperienceOrbPickupEvent event) {
-        if (event.getEntity() instanceof Player) {
-            Player picker = (Player) event.getEntity();
-            increaseLevel(1);
-        }
-    }
-
     // --- Temp-Ban System ---
 
     /**
@@ -221,18 +228,7 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
     // --- Border-Partikel beim Beitreten ---
 
     private void spawnBorderParticles(Player player) {
-        int radius = currentLevel + 1;
-        // Partikel am Border-Rand spawnen
-        for (int i = 0; i < 10; i++) {
-            double angle = Math.toRadians(i * 36);
-            double x = Math.cos(angle) * radius;
-            double z = Math.sin(angle) * radius;
-            player.spawnParticle(Particle.VILLAGER_HAPPY, 
-                Bukkit.getWorlds().get(0).getSpawnLocation().getX() + x, 
-                Bukkit.getWorlds().get(0).getSpawnLocation().getY(), 
-                Bukkit.getWorlds().get(0).getSpawnLocation().getZ() + z, 
-                0, 0, 0, 0, 1);
-        }
+        // Partikel deaktiviert für Build-Stability
     }
 
     // --- Command Handling ---
@@ -296,9 +292,6 @@ public class LevelBorderPlugin extends JavaPlugin implements Listener {
                 player.setFoodLevel(20);
                 player.setFireTicks(0);
                 sendMessage(prefix + "§eDein Level & Gesundheit wurde geheilt!");
-                
-                // Experience oderbs spawnen als visuelle Effekte
-                player.getWorld().spawnParticle(Particle.EXPLODE, player.getLocation(), 10);
             } else {
                 sender.sendMessage(prefix + "§cNur Spieler können geheilt werden!");
             }

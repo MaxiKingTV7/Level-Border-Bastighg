@@ -5,7 +5,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class TimerTask extends BukkitRunnable {
 
-    private final LevelBorderPlugin plugin;
+    protected final LevelBorderPlugin plugin;
     private int timeLeft;
     private final int totalTime; // in seconds
     private final String timerName;
